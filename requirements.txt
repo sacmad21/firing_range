@@ -1,0 +1,13 @@
+pytest 
+mongomock 
+pymongo
+jsonschema
+pillow
+matplotlib
+opencv-python
+numpy
+jinja2 
+openpyxl 
+beautifulsoup4
+weasyprint
+PyQt5

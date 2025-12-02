@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Individual Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    h1, h2 { color: #333; }
+    .section { margin-bottom: 20px; }
+    img { max-width: 400px; margin: 10px 0; }
+    table { border-collapse: collapse; width: 80%; }
+    th, td { border: 1px solid #999; padding: 6px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Individual Report</h1>
+
+  <div class="section">
+    <h2>Session Info</h2>
+    <p><b>ID:</b> {{ session.session_id }}</p>
+    <p><b>Exercise:</b> {{ session.exercise }}</p>
+    <p><b>Weapon:</b> {{ session.weapon }}</p>
+    <p><b>Range:</b> {{ session.range_m }} m</p>
+    <p><b>Practice:</b> {{ session.practice.name }} ({{ session.practice.type }})</p>
+  </div>
+
+  <div class="section">
+    <h2>Trainee</h2>
+    <p>{{ trainee_id }}</p>
+  </div>
+
+  <div class="section">
+    <h2>Score</h2>
+    <p><b>Total Hits:</b> {{ score.num_hits }}</p>
+    <p><b>Accuracy:</b> {{ score.overall.accuracy }}</p>
+    <p><b>Grouping:</b> {{ score.overall.grouping }}</p>
+    <p><b>Classification:</b> {{ score.overall.classification }}</p>
+
+    <h3>Per Exposure</h3>
+    <table>
+      <tr><th>Exposure</th><th>Accuracy</th><th>Grouping</th><th>Classification</th></tr>
+      {% for exp, details in score.per_exposure.items() %}
+      <tr>
+        <td>{{ exp }}</td>
+        <td>{{ details.accuracy }}</td>
+        <td>{{ details.grouping }}</td>
+        <td>{{ details.classification }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  {% if composite_image %}
+  <div class="section">
+    <h2>Target with Hits</h2>
+    <img src="{{ composite_image }}" alt="Target Composite">
+  </div>
+  {% endif %}
+</body>
+</html>

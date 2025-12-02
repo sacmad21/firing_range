@@ -1,0 +1,17 @@
+Session ID: {{ session.sessionMeta.session_id }}
+Exercise: {{ session.exercise }}
+Weapon: {{ session.weapon }}
+Range: {{ session.range_m }} m
+Practice: {{ session.practice.name }} ({{ session.practice.type }})
+
+--- Leaderboard ---
+{% for entry in leaderboard %}
+Rank {{ entry.rank }} - {{ entry.trainee_id }}
+   Accuracy: {{ entry.accuracy }}
+   Grouping: {{ entry.grouping }}
+   Classification: {{ entry.classification }}
+   Per Exposure:
+   {% for exp, details in entry.per_exposure.items() %}
+      Exposure {{ exp }}: {{ details.classification }} (Acc={{ details.accuracy }}, Group={{ details.grouping }})
+   {% endfor %}
+{% endfor %}

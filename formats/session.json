@@ -1,0 +1,56 @@
+{
+    "sessionMeta": {
+      "session_id": "S-2025-09-13-01",
+      "created_at": "2025-09-13T21:00:00+05:30",
+      "instructor": "Range Officer A",
+      "notes": "Grouping drill for new batch"
+    },
+    "exercise": "Custom",
+    "weapon": "5.56mm INSAS Rifle",
+    "type_of_fire": null,
+    "range_m": 25,
+    "practice": {
+      "name": "Basic Grouping",
+      "type": "Grouping",
+      "rounds_allotted": 5
+    },
+    "position": null,
+    "environment": {
+      "time_of_day": "Day",
+      "only_static_target": true,
+      "terrain": 1
+    },
+    "target": {
+      "type": "Fig11 Line",
+      "image_ref": "targets/fig11.png"
+    },
+    "timings": {
+      "time_sec": 10,
+      "exposures": 5,
+      "uptime_sec": 5,
+      "downtime_sec": 3
+    },
+    "trainees": [
+      {
+        "lane": 1,
+        "trainee_id": "34345",
+        "trainee_name": "Sirajuddin",
+        "weapon": "5.56mm INSAS Rifle",
+        "target": "Fig11 Line",
+        "rounds_allotted": 5,
+        "type_of_practice": "Grouping",
+        "comments": ""
+      },
+      {
+        "lane": 2,
+        "trainee_id": "655656",
+        "trainee_name": "Gopal",
+        "weapon": "5.56mm INSAS Rifle",
+        "target": "Fig11 Line",
+        "rounds_allotted": 5,
+        "type_of_practice": "Grouping",
+        "comments": ""
+      }
+    ]
+  }
+  

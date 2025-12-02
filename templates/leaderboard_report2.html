@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Leaderboard Report Intuitive</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    h1, h2 { color: #333; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+    th, td { border: 1px solid #999; padding: 6px; text-align: center; }
+    .rank { font-weight: bold; color: darkblue; }
+    .chart { margin: 20px 0; }
+    img { max-width: 500px; }
+  </style>
+</head>
+<body>
+  <h1>Leaderboard Report Overview</h1>
+
+  <h2>Session Info</h2>
+  <p><b>ID:</b> {{ session.session_id }}</p>
+  <p><b>Exercise:</b> {{ session.exercise }}</p>
+  <p><b>Weapon:</b> {{ session.weapon }}</p>
+  <p><b>Range:</b> {{ session.range_m }} m</p>
+  <p><b>Practice:</b> {{ session.practice.name }} ({{ session.practice.type }})</p>
+
+  <h2>Leaderboard</h2>
+  <table>
+    <tr><th>Rank</th><th>Trainee</th><th>Accuracy</th><th>Grouping</th><th>Classification</th></tr>
+    {% for entry in leaderboard %}
+    <tr>
+      <td class="rank">{{ entry.rank }}</td>
+      <td>{{ entry.trainee_id }}</td>
+      <td>{{ entry.accuracy }}</td>
+      <td>{{ entry.grouping }}</td>
+      <td>{{ entry.classification }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>Dashboard</h2>
+  <div class="chart">{% if accuracy_chart %}<img src="{{ accuracy_chart }}">{% endif %}</div>
+  <div class="chart">{% if grouping_chart %}<img src="{{ grouping_chart }}">{% endif %}</div>
+  <div class="chart">{% if classification_chart %}<img src="{{ classification_chart }}">{% endif %}</div>
+  <div class="chart">{% if top5_chart %}<img src="{{ top5_chart }}">{% endif %}</div>
+
+  {% for entry in leaderboard %}
+  <h3>Trainee {{ entry.trainee_id }} - Per Exposure</h3>
+  <table>
+    <tr><th>Exposure</th><th>Accuracy</th><th>Grouping</th><th>Classification</th></tr>
+    {% for exp, details in entry.per_exposure.items() %}
+    <tr>
+      <td>{{ exp }}</td>
+      <td>{{ details.accuracy }}</td>
+      <td>{{ details.grouping }}</td>
+      <td>{{ details.classification }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endfor %}
+</body>
+</html>

@@ -1,0 +1,202 @@
+{
+  "bot_id": "jb_saraf_wedding_bot_v3",
+  "languages_supported": ["en", "mr"],
+  "default_language": "en",
+  "branches": [
+    {
+      "id": "start_branch",
+      "steps": [
+        {
+          "id": "event_type",
+          "type": "quick_reply",
+          "message": {
+            "en": "Are you getting married or engaged?",
+            "mr": "तुमचा साखरपुडा किंवा लग्न आहे का?"
+          },
+          "options": [
+            { "id": "engaged", "text": { "en": "Engagement", "mr": "साखरपुडा" }, "set": { "event": "engagement" }, "next_step": "ask_gender" },
+            { "id": "married", "text": { "en": "Marriage", "mr": "लग्न" }, "set": { "event": "wedding" }, "next_step": "ask_gender" }
+          ]
+        },
+        {
+          "id": "ask_gender",
+          "type": "quick_reply",
+          "message": {
+            "en": "Please select your gender",
+            "mr": "कृपया तुमचं लिंग निवडा"
+          },
+          "options": [
+            { "id": "male", "text": { "en": "🧔 Male", "mr": "🧔 पुरुष" }, "set": { "gender": "male" } },
+            { "id": "female", "text": { "en": "👰 Female", "mr": "👰 स्त्री" }, "set": { "gender": "female" } }
+          ],
+          "next_step": "gender_router"
+        },
+        {
+          "id": "gender_router",
+          "type": "route",
+          "message": {
+            "en": "Routing you to the best experience...",
+            "mr": "तुमच्यासाठी योग्य पर्याय शोधत आहोत..."
+          },
+          "conditions": [
+            {
+              "if": { "gender": "male" },
+              "jump_to_branch": "groom_branch"
+            },
+            {
+              "if": { "gender": "female" },
+              "jump_to_branch": "bride_branch"
+            }
+          ],
+          "next_step": "end"
+        }
+      ]
+    },
+
+    {
+      "id": "groom_branch",
+      "steps": [
+        {
+          "id": "groom_budget",
+          "type": "quick_reply",
+          "message": {
+            "en": "What's your jewellery budget?",
+            "mr": "दागिन्यांचं बजेट काय आहे?"
+          },
+          "options": [
+            { "id": "low", "text": { "en": "Below ₹25K", "mr": "₹25K पेक्षा कमी" }, "set": { "budget": "low" } },
+            { "id": "high", "text": { "en": "Above ₹1L", "mr": "₹1L पेक्षा जास्त" }, "set": { "budget": "high" } }
+          ],
+          "next_step": "groom_router"
+        },
+        {
+          "id": "groom_router",
+          "type": "route",
+          "message": {
+            "en": "Analyzing your profile...",
+            "mr": "तुमची माहिती तपासत आहोत..."
+          },
+          "conditions": [
+            {
+              "if": { "budget": "high" },
+              "jump_to_branch": "premium_care_branch"
+            }
+          ],
+          "next_step": "groom_product"
+        },
+        {
+          "id": "groom_product",
+          "type": "quick_reply",
+          "message": {
+            "en": "What are you looking for?",
+            "mr": "तुम्हाला काय पाहिजे?"
+          },
+          "options": [
+            { "id": "rings", "text": { "en": "Couple Rings", "mr": "कपल रिंग्ज" } },
+            { "id": "accessories", "text": { "en": "Groom Accessories", "mr": "वरासाठी अ‍ॅक्सेसरीज" } }
+          ],
+          "next_step": "collect_details"
+        }
+      ]
+    },
+
+    {
+      "id": "bride_branch",
+      "steps": [
+        {
+          "id": "bride_budget",
+          "type": "quick_reply",
+          "message": {
+            "en": "What is your bridal jewellery budget?",
+            "mr": "तुमचं ब्रायडल दागिन्यांचं बजेट काय आहे?"
+          },
+          "options": [
+            { "id": "low", "text": { "en": "₹25K–₹50K", "mr": "₹25K–₹50K" }, "set": { "budget": "mid" } },
+            { "id": "high", "text": { "en": "₹1.5L+", "mr": "₹1.5L+" }, "set": { "budget": "high" } }
+          ],
+          "next_step": "bride_router"
+        },
+        {
+          "id": "bride_router",
+          "type": "route",
+          "message": {
+            "en": "Analyzing your bridal preferences...",
+            "mr": "तुमच्या पसंतीची तपासणी करत आहोत..."
+          },
+          "conditions": [
+            {
+              "if": { "budget": "high" },
+              "jump_to_branch": "premium_care_branch"
+            }
+          ],
+          "next_step": "bride_product"
+        },
+        {
+          "id": "bride_product",
+          "type": "quick_reply",
+          "message": {
+            "en": "Which bridal collection are you interested in?",
+            "mr": "तुम्हाला कोणता ब्रायडल कलेक्शन पाहिजे आहे?"
+          },
+          "options": [
+            { "id": "mangalsutra", "text": { "en": "Mangalsutra", "mr": "मंगळसूत्र" } },
+            { "id": "bridal_set", "text": { "en": "Bridal Set", "mr": "ब्रायडल सेट" } }
+          ],
+          "next_step": "collect_details"
+        }
+      ]
+    },
+
+    {
+      "id": "premium_care_branch",
+      "steps": [
+        {
+          "id": "premium_message",
+          "type": "text",
+          "message": {
+            "en": "You qualify for our Premium Wedding Concierge 💎. We'll assign a stylist to you.",
+            "mr": "तुम्ही आमच्या प्रीमियम वेडिंग स्टायलिस्ट केअर साठी पात्र आहात 💎"
+          },
+          "next_step": "collect_details"
+        }
+      ]
+    },
+
+    {
+      "id": "common_branch",
+      "steps": [
+        {
+          "id": "collect_details",
+          "type": "input",
+          "message": {
+            "en": "Please share your Name and 📍 Location",
+            "mr": "नाव आणि 📍 ठिकाण सांगा"
+          },
+          "input_fields": ["name", "location"],
+          "next_step": "thank_you"
+        },
+        {
+          "id": "thank_you",
+          "type": "cta",
+          "message": {
+            "en": "🎊 Thanks {{name}}! Use your ₹1000 voucher at JB Saraf 💖",
+            "mr": "🎊 धन्यवाद {{name}}! JB Saraf मध्ये ₹1000 कूपन वापरा 💖"
+          },
+          "buttons": [
+            { "text": { "en": "Locate Store", "mr": "शोरूम शोधा" }, "action": "open_store_locator" },
+            { "text": { "en": "View Collection", "mr": "कलेक्शन पाहा" }, "action": "open_catalog" }
+          ],
+          "next_step": "end"
+        },
+        {
+          "id": "end",
+          "type": "end",
+          "message": {
+            "en": "We look forward to welcoming you soon! 💍",
+            "mr": "तुमच्या स्वागतासाठी आम्ही उत्सुक आहोत! 💍"
+          }
+        }
+      ]
+    }
+  ]
+}

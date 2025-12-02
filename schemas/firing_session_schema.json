@@ -1,0 +1,218 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.org/firing-session.schema.json",
+    "title": "FiringRangeSession",
+    "type": "object",
+    "required": [
+        "sessionMeta",
+        "exercise",
+        "weapon",
+        "range_m",
+        "target",
+        "practice",
+        "timings",
+        "environment",
+        "trainees"
+    ],
+    "properties": {
+        "sessionMeta": {
+            "type": "object",
+            "required": [
+                "session_id",
+                "created_at"
+            ],
+            "properties": {
+                "session_id": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "instructor": {
+                    "type": "string"
+                },
+                "notes": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": false
+        },
+        "exercise": {
+            "type": "string",
+            "enum": [
+                "Custom",
+                "ARC"
+            ]
+        },
+        "weapon": {
+            "type": "string",
+            "description": "Selected weapon model (e.g., '5.56mm INSAS Rifle')"
+        },
+        "type_of_fire": {
+            "type": "string",
+            "description": "e.g., 'Single', 'Burst', 'Auto'",
+            "nullable": true
+        },
+        "range_m": {
+            "type": "integer",
+            "enum": [
+                10,
+                25,
+                50,
+                100,
+                150,
+                200,
+                300
+            ]
+        },
+        "practice": {
+            "type": "object",
+            "required": [
+                "name",
+                "type"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "e.g., 'Grouping', 'Zeroing', 'Application', 'Snap'"
+                },
+                "rounds_allotted": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            },
+            "additionalProperties": false
+        },
+        "position": {
+            "type": "string",
+            "description": "e.g., 'Standing', 'Kneeling', 'Prone', 'Sitting'",
+            "nullable": true
+        },
+        "environment": {
+            "type": "object",
+            "required": [
+                "time_of_day",
+                "only_static_target",
+                "terrain"
+            ],
+            "properties": {
+                "time_of_day": {
+                    "type": "string",
+                    "enum": [
+                        "Day",
+                        "Night"
+                    ]
+                },
+                "only_static_target": {
+                    "type": "boolean"
+                },
+                "terrain": {
+                    "type": "string",
+                    "description": "Terrain preset name"
+                },
+                
+                "bg_ref": {
+                    "type": "string",
+                    "description": "file id of the terrain"
+                }
+            },
+            "additionalProperties": false
+        },
+        "target": {
+            "type": "object",
+            "required": [
+                "type"
+            ],
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "description": "e.g., 'Fig11 Line'"
+                },
+                "image_ref": {
+                    "type": "string",
+                    "description": "Optional URI/path to target image",
+                    "nullable": true
+                }
+            },
+            "additionalProperties": false
+        },
+        "timings": {
+            "type": "object",
+            "required": [
+                "time_sec",
+                "exposures",
+                "uptime_sec",
+                "downtime_sec"
+            ],
+            "properties": {
+                "time_sec": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "exposures": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "uptime_sec": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "downtime_sec": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            },
+            "additionalProperties": false
+        },
+        "trainees": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "lane",
+                    "trainee_id",
+                    "trainee_name",
+                    "weapon",
+                    "target",
+                    "rounds_allotted",
+                    "type_of_practice"
+                ],
+                "properties": {
+                    "lane": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "trainee_id": {
+                        "type": "string"
+                    },
+                    "trainee_name": {
+                        "type": "string"
+                    },
+                    "weapon": {
+                        "type": "string"
+                    },
+                    "target": {
+                        "type": "string"
+                    },
+                    "rounds_allotted": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "type_of_practice": {
+                        "type": "string"
+                    },
+                    "comments": {
+                        "type": "string"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "minItems": 0
+        }
+    },
+    "additionalProperties": false
+}
